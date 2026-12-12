@@ -1,0 +1,22 @@
+Serving HTTP on 127.0.0.1 port 51121 (http://127.0.0.1:51121/) ...
+127.0.0.1 - - [12/Dec/2026 14:19:50] "GET /CDEPilot0001/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:50] "GET /CDEPilot0001/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/assets/base.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/assets/provider.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/registry.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/modules.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/protocol.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/materials.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.1.0-initial.hcp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.1.0-initial.hcp.sha256 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.1.0-patch.hcp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.1.0-patch.hcp.sha256 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.0.0-initial.hcp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/demo-portal-1.0.0-initial.hcp.sha256 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/packages/demo-portal/1.1.0/patch.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/packages/theme-dark/1.0.0/module.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/theme-dark-1.0.0-module.hcp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/theme-dark-1.0.0-module.hcp.sha256 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/hcp/v1/packages/lesson-hcp-intro/1.0.0/material.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/lesson-hcp-intro-1.0.0-material.hcp HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:51] "GET /CDEPilot0001/artifacts/lesson-hcp-intro-1.0.0-material.hcp.sha256 HTTP/1.1" 200 -

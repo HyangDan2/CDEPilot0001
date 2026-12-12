@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCP Provider</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-ready="1">
+<header class="top">
+  <span class="logo">HCP</span><span class="role">Provider</span>
+  <span class="spacer"></span>
+  <span class="meta" id="proto">HCP 1.1 · HyperDimensional Connection Protocol</span>
+</header>
+<main>
+  <div id="error" class="notice bad" hidden=""></div>
+  <section id="view"><p><a href="#/project/demo-portal">← HCP Demo Portal</a></p><h1>HCP Demo Portal 1.1.0 <span class="badge patch">patch</span></h1><div class="cols"><div class="panel"><table><tbody><tr><th>Package ID</th><td>demo-portal</td></tr><tr><th>Package Type</th><td>patch</td></tr><tr><th>Package Version</th><td>1.1.0</td></tr><tr><th>Protocol</th><td>HCP 1.1</td></tr><tr><th>Supported Range</th><td>—</td></tr><tr><th>Patch Base</th><td>1.0.0</td></tr><tr><th>Modules</th><td>ui-shell 1.0.0, content-engine 1.1.0</td></tr><tr><th>Requires</th><td>—</td></tr><tr><th>Files</th><td>4 (+1 삭제)</td></tr><tr><th>Size</th><td>2.0 KB</td></tr><tr><th>SHA-256</th><td><code>bcd88d6948b49d37d4e7db2ab48c725f207cff28cb147994e1383eb8fccb8c5e</code></td></tr><tr><th>Origin</th><td>HD HQ samples/demo-portal/v1.1.0</td></tr></tbody></table><p class="row"><a class="btn download" href="artifacts/demo-portal-1.1.0-patch.hcp" download="">패키지 다운로드</a><a class="btn secondary" href="artifacts/demo-portal-1.1.0-patch.hcp.sha256" download="">SHA-256</a><a class="btn secondary" href="hcp/v1/packages/demo-portal/1.1.0/patch.json" target="_blank">Manifest JSON</a></p></div><div class="panel"><h3>Manifest</h3><pre id="manifest">{
+  "compatibility": {
+    "patch_base": "1.0.0"
+  },
+  "hcp_version": "1.1",
+  "install": {
+    "entry": "index.html",
+    "preserve": [
+      "data/"
+    ]
+  },
+  "modules": [
+    {
+      "id": "ui-shell",
+      "version": "1.0.0"
+    },
+    {
+      "id": "content-engine",
+      "version": "1.1.0"
+    }
+  ],
+  "origin": {
+    "created_at": "2026-01-01T00:00:00Z",
+    "provider": "HD HQ",
+    "source": "samples/demo-portal/v1.1.0",
+    "tool": "hcp-packager/0.1.0"
+  },
+  "package": {
+    "description": "1.0.0 -&gt; 1.1.0: news page, new colour, legacy file removed.",
+    "id": "demo-portal",
+    "name": "HCP Demo Portal",
+    "type": "patch",
+    "version": "1.1.0"
+  },
+  "payload": {
+    "delete": [
+      "legacy.txt"
+    ],
+    "digest": "sha256:5d5f112e10bffef4987cba5f16de06a54d2aeba1f88912764046ea64638a13c7",
+    "files": [
+      {
+        "path": "app.js",
+        "sha256": "b137d7593c4166cf4b562a19df46fa9571910a74b16fa81d7b56d058b8ac5b91",
+        "size": 216
+      },
+      {
+        "path": "index.html",
+        "sha256": "5b66bc1aa64ffd085cb6336982ef53635890f34c77baff4dbff859433ee9efff",
+        "size": 649
+      },
+      {
+        "path": "news.html",
+        "sha256": "32bdd53752eae395e18851bcc2c404dc023255a0c1a2b35e474dcb8f69cd64d7",
+        "size": 249
+      },
+      {
+        "path": "style.css",
+        "sha256": "1a40f7865d8c4d5cc624737eeaf0b97c68592a430e2f762cdc060fba7ccaa445",
+        "size": 146
+      }
+    ]
+  }
+}</pre></div></div></section>
+</main>
+<script src="assets/provider.js"></script>
+
+
+</body></html>

@@ -1,0 +1,562 @@
+{
+  "generated_at": "2026-12-12T14:19:46+00:00",
+  "python": "3.13.18",
+  "platform": "linux",
+  "results": {
+    "T02": {
+      "title": "Initial/Patch 패키지 생성·검증 (CLI)",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "hcp build demo-portal/initial-1.0.0.json  -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp build demo-portal/patch-1.1.0.json  -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp build demo-portal/initial-1.1.0.json  -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp verify demo-portal-1.0.0-initial.hcp (sidecar checked)"
+        },
+        {
+          "ok": true,
+          "what": "hcp verify demo-portal-1.1.0-initial.hcp (sidecar checked)"
+        },
+        {
+          "ok": true,
+          "what": "hcp verify demo-portal-1.1.0-patch.hcp (sidecar checked)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T03": {
+      "title": "Module/Material 패키지 생성·검증 (CLI)",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "hcp build demo-theme-dark/hcp-package.json  -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp build demo-lesson-intro/hcp-package.json  -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp build demo-lesson-intro/hcp-package.json --hcp-version 1.0 --version 1.0.1 -> exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "hcp verify lesson-hcp-intro-1.0.0-material.hcp (sidecar checked)"
+        },
+        {
+          "ok": true,
+          "what": "hcp verify lesson-hcp-intro-1.0.1-material.hcp (sidecar checked)"
+        },
+        {
+          "ok": true,
+          "what": "hcp verify theme-dark-1.0.0-module.hcp (sidecar checked)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T04": {
+      "title": "Provider 정적 빌드",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "provider-build exit 0 "
+        },
+        {
+          "ok": true,
+          "what": "index.html exists"
+        },
+        {
+          "ok": true,
+          "what": "assets/provider.js exists"
+        },
+        {
+          "ok": true,
+          "what": "assets/base.css exists"
+        },
+        {
+          "ok": true,
+          "what": "hcp/v1/protocol.json exists"
+        },
+        {
+          "ok": true,
+          "what": "hcp/v1/registry.json exists"
+        },
+        {
+          "ok": true,
+          "what": "hcp/v1/catalogue.json exists"
+        },
+        {
+          "ok": true,
+          "what": "hcp/v1/modules.json exists"
+        },
+        {
+          "ok": true,
+          "what": "hcp/v1/materials.json exists"
+        },
+        {
+          "ok": true,
+          "what": ".nojekyll exists"
+        },
+        {
+          "ok": true,
+          "what": "no external resource reference (src/href/url()/fetch/import to http) in the static site"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T05": {
+      "title": "Provider 실제 HTTP 다운로드",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "protocol.json: HCP 1.1"
+        },
+        {
+          "ok": true,
+          "what": "registry.json lists 5 packages"
+        },
+        {
+          "ok": true,
+          "what": "downloaded demo-portal-1.1.0-initial.hcp (2439 B) sha256 matches registry and sidecar"
+        },
+        {
+          "ok": true,
+          "what": "downloaded demo-portal-1.1.0-patch.hcp (2069 B) sha256 matches registry and sidecar"
+        },
+        {
+          "ok": true,
+          "what": "downloaded demo-portal-1.0.0-initial.hcp (2310 B) sha256 matches registry and sidecar"
+        },
+        {
+          "ok": true,
+          "what": "downloaded lesson-hcp-intro-1.0.0-material.hcp (926 B) sha256 matches registry and sidecar"
+        },
+        {
+          "ok": true,
+          "what": "downloaded theme-dark-1.0.0-module.hcp (818 B) sha256 matches registry and sidecar"
+        },
+        {
+          "ok": true,
+          "what": "package detail JSON is the full manifest"
+        },
+        {
+          "ok": true,
+          "what": "Provider UI index.html served"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T10": {
+      "title": "Client FE/BE 단독 실행",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "client init-config wrote config + random token"
+        },
+        {
+          "ok": true,
+          "what": "GET /hcp/v1/protocol"
+        },
+        {
+          "ok": true,
+          "what": "GET /hcp/v1/installed without token -> 401"
+        },
+        {
+          "ok": true,
+          "what": "wrong token -> 401"
+        },
+        {
+          "ok": true,
+          "what": "installed registry empty at start"
+        },
+        {
+          "ok": true,
+          "what": "Client UI / served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "Client UI /assets/client.js served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "Client UI /assets/base.css served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "traversal via /apps/../ refused (404)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T07": {
+      "title": "Relay FE/BE 단독 실행",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "relay init-config wrote config + random token"
+        },
+        {
+          "ok": true,
+          "what": "GET /api/relay/info without token -> 401"
+        },
+        {
+          "ok": true,
+          "what": "info lists the target without exposing its token"
+        },
+        {
+          "ok": true,
+          "what": "Relay UI / served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "Relay UI /assets/relay.js served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "Relay UI /assets/base.css served, no external resource reference"
+        },
+        {
+          "ok": true,
+          "what": "target on a host outside allowed_target_hosts refused (403)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T20": {
+      "title": "Provider 연결 없이 설치",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "Provider is stopped (connection refused) before any install"
+        },
+        {
+          "ok": true,
+          "what": "T08-T17 installs/imports ran after the Provider process was stopped (see T20 first assertion)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T11": {
+      "title": "Relay↔Client 실제 HTTP",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "target check: reachable, protocol compatible"
+        },
+        {
+          "ok": true,
+          "what": "target reports current installed state (empty)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T08": {
+      "title": "Manual Relay E2E",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "manual upload staged, Relay verified, sidecar matches"
+        },
+        {
+          "ok": true,
+          "what": "compatibility check job -> checked"
+        },
+        {
+          "ok": true,
+          "what": "check mode changed nothing on the Client"
+        },
+        {
+          "ok": true,
+          "what": "deliver job -> succeeded None"
+        },
+        {
+          "ok": true,
+          "what": "job steps in order"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T12": {
+      "title": "Initial 설치",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "installed none -> 1.0.0"
+        },
+        {
+          "ok": true,
+          "what": "Client deployment status API: succeeded/install"
+        },
+        {
+          "ok": true,
+          "what": "installed service serves Version 1.0.0"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T09": {
+      "title": "Path Relay E2E (일반 경로)",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "configured source directory reported"
+        },
+        {
+          "ok": true,
+          "what": "path check: readable"
+        },
+        {
+          "ok": true,
+          "what": "path outside allowed roots refused"
+        },
+        {
+          "ok": true,
+          "what": "'..' escape from the allowed root refused"
+        },
+        {
+          "ok": true,
+          "what": "missing directory reported as not readable"
+        },
+        {
+          "ok": true,
+          "what": "path list shows 5 packages"
+        },
+        {
+          "ok": true,
+          "what": "patch staged from path, sidecar matches"
+        },
+        {
+          "ok": true,
+          "what": "file name with traversal refused"
+        },
+        {
+          "ok": true,
+          "what": "deliver patch -> succeeded None"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T13": {
+      "title": "Patch 업데이트",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "1.0.0 -> 1.1.0"
+        },
+        {
+          "ok": true,
+          "what": "service now serves Version 1.1.0"
+        },
+        {
+          "ok": true,
+          "what": "patch added news.html and deleted legacy.txt"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T14": {
+      "title": "Module/Material Import",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "theme-dark-1.0.0-module.hcp: succeeded (import)"
+        },
+        {
+          "ok": true,
+          "what": "module file served at /apps/demo-portal/modules/theme-dark/theme.css"
+        },
+        {
+          "ok": true,
+          "what": "lesson-hcp-intro-1.0.0-material.hcp: succeeded (import)"
+        },
+        {
+          "ok": true,
+          "what": "service module content-engine 1.1.0 (from patch)"
+        },
+        {
+          "ok": true,
+          "what": "material lesson-hcp-intro 1.0.0 registered"
+        },
+        {
+          "ok": true,
+          "what": "material file served at /materials/lesson-hcp-intro/lesson.md"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T15": {
+      "title": "하위 호환 (프로토콜 1.0 패키지)",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "package declares hcp_version 1.0"
+        },
+        {
+          "ok": true,
+          "what": "1.0 package accepted by 1.1 Client: succeeded None"
+        },
+        {
+          "ok": true,
+          "what": "material now 1.0.1"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T16": {
+      "title": "상위 프로토콜 패키지 REJECT",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "proto-1.2.hcp: Relay verification -> E_PROTOCOL_UNSUPPORTED"
+        },
+        {
+          "ok": true,
+          "what": "proto-1.2.hcp: job stops at relay-verify, nothing sent to the Client"
+        },
+        {
+          "ok": true,
+          "what": "proto-1.2.hcp: Client also rejects it directly (422 E_PROTOCOL_UNSUPPORTED)"
+        },
+        {
+          "ok": true,
+          "what": "proto-2.0.hcp: Relay verification -> E_PROTOCOL_UNSUPPORTED"
+        },
+        {
+          "ok": true,
+          "what": "proto-2.0.hcp: job stops at relay-verify, nothing sent to the Client"
+        },
+        {
+          "ok": true,
+          "what": "proto-2.0.hcp: Client also rejects it directly (422 E_PROTOCOL_UNSUPPORTED)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T17": {
+      "title": "패키지·모듈 비호환 REJECT",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "initial 1.0.0 over installed 1.1.0 -> {'code': 'E_PACKAGE_VERSION_INCOMPATIBLE', 'message': 'demo-portal 1.1.0 installed; 1.0.0 is not newer; module demo-portal/content-engine 1.1.0 -> 1.0.0 is a downgrade'}"
+        },
+        {
+          "ok": true,
+          "what": "patch base 1.0.0 vs installed 1.1.0 -> {'code': 'E_PATCH_BASE_INVALID', 'message': 'installed demo-portal 1.1.0 != patch base 1.0.0'}"
+        },
+        {
+          "ok": true,
+          "what": "built material requiring content-engine >=2.0.0"
+        },
+        {
+          "ok": true,
+          "what": "module requirement unmet -> {'code': 'E_MODULE_VERSION_INCOMPATIBLE', 'message': 'module demo-portal/content-engine >=2.0.0 <3.0.0: installed 1.1.0'}"
+        },
+        {
+          "ok": true,
+          "what": "re-import of same module version -> {'code': 'E_PACKAGE_VERSION_INCOMPATIBLE', 'message': 'module theme-dark 1.0.0 installed; 1.0.0 is not newer; requested install, package resolves to import'}"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T18": {
+      "title": "손상 패키지 REJECT",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "corrupt.hcp: Relay verification -> E_PACKAGE_CORRUPT"
+        },
+        {
+          "ok": true,
+          "what": "Client rejects corrupt.hcp (E_PACKAGE_CORRUPT)"
+        },
+        {
+          "ok": true,
+          "what": "tampered payload -> E_CHECKSUM_MISMATCH at Relay"
+        },
+        {
+          "ok": true,
+          "what": "Client rejects tampered payload"
+        },
+        {
+          "ok": true,
+          "what": "expected-sha256 header mismatch rejected"
+        },
+        {
+          "ok": true,
+          "what": "sidecar mismatch blocks delivery at Relay"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T19": {
+      "title": "실패 시 상태 보존",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "installed registry and every installed file hash unchanged after T16-T18 rejections"
+        },
+        {
+          "ok": true,
+          "what": "direct deploy of demo-portal-1.0.0-initial.hcp -> 422 rejected E_PACKAGE_VERSION_INCOMPATIBLE"
+        },
+        {
+          "ok": true,
+          "what": "rejected deployment never reached stage/activate"
+        },
+        {
+          "ok": true,
+          "what": "direct deploy of demo-portal-1.1.0-patch.hcp -> 422 rejected E_PATCH_BASE_INVALID"
+        },
+        {
+          "ok": true,
+          "what": "rejected deployment never reached stage/activate"
+        },
+        {
+          "ok": true,
+          "what": "state still unchanged after direct rejected deployments"
+        }
+      ],
+      "result": "PASS",
+      "note": "설치 도중 실패 시 롤백(복구)은 tests/test_engine.py::test_rollback_on_failure 에서 검증"
+    },
+    "T21": {
+      "title": "설치 서비스 독립 실행",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "Relay stopped"
+        },
+        {
+          "ok": true,
+          "what": "Provider stopped"
+        },
+        {
+          "ok": true,
+          "what": "service still served by the Client (Version 1.1.0)"
+        },
+        {
+          "ok": true,
+          "what": "module asset still served"
+        },
+        {
+          "ok": true,
+          "what": "after a Client restart, with Provider and Relay down, the service is served"
+        },
+        {
+          "ok": true,
+          "what": "installed registry survived restart"
+        }
+      ],
+      "result": "PASS"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCP Client</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-ready="1">
+<header class="top">
+  <span class="logo">HCP</span><span class="role">Client</span>
+  <span id="instance" class="meta">HCP Client</span>
+  <span class="spacer"></span>
+  <span class="meta" id="proto">HCP 1.1 (지원 1.0, 1.1)</span>
+</header>
+<main>
+  <section id="login" class="panel" hidden="">
+    <h1>접근 토큰</h1>
+    <p class="small muted">이 Client의 운영 토큰을 입력하세요. 토큰은 이 브라우저 탭에만 보관됩니다.</p>
+    <div class="row"><input id="token" type="password" size="48" autocomplete="off" aria-label="token"><button id="login-btn">확인</button></div>
+    <div id="login-error" class="notice bad" hidden="">토큰이 올바르지 않습니다.</div>
+  </section>
+  <section id="app">
+    <div class="tabs">
+      <button data-tab="installed" class="">설치 현황</button>
+      <button data-tab="deployments" class="active">배포 이력</button>
+      <button data-tab="uploads">수신 패키지 · 검증</button>
+      <button id="refresh" class="secondary">새로고침</button>
+      <button id="logout" class="secondary">토큰 지우기</button>
+    </div>
+    <div id="error" class="notice bad" hidden=""></div>
+    <div id="view"><h2>배포 이력</h2><div class="panel"><table id="dep-table"><tbody><tr><th>시작</th><th>패키지</th><th>요청/결정</th><th>상태</th><th>결과 / 오류</th></tr><tr class="dep" data-id="211d4d2f4953408e98da65348d7b3e85" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>lesson-hcp-intro 1.0.0 <span class="badge material">material</span></td><td class="small">auto / import</td><td><span class="badge ok">succeeded</span></td><td class="small">import → 1.0.0<details><summary>단계</summary>✓ validate: structure, manifest and checksums verified<br>✓ compatibility: compatible, action import<br>✓ target: materials/lesson-hcp-intro (inside install root)<br>✓ stage: new tree built in staging (1 files)<br>✓ activate: materials/lesson-hcp-intro now at 1.0.0<br><b>호환성</b><br>✓ protocol: package protocol 1.1; supported 1.0, 1.1<br>✓ package-version: material lesson-hcp-intro not installed; import 1.0.0<br>✓ requires: module demo-portal/content-engine &gt;=1.0.0 &lt;2.0.0: installed 1.1.0</details></td></tr><tr class="dep" data-id="d718bf045d1a497092f710b24ebc2d6d" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>demo-portal 1.1.0 <span class="badge patch">patch</span></td><td class="small">auto / update</td><td><span class="badge ok">succeeded</span></td><td class="small">update → 1.1.0 (이전 1.0.0)<details><summary>단계</summary>✓ validate: structure, manifest and checksums verified<br>✓ compatibility: compatible, action update<br>✓ target: services/demo-portal (inside install root)<br>✓ stage: new tree built in staging (4 files, 1 deleted)<br>✓ activate: services/demo-portal now at 1.1.0<br><b>호환성</b><br>✓ protocol: package protocol 1.1; supported 1.0, 1.1<br>✓ patch-base: installed demo-portal 1.0.0 == patch base 1.0.0<br>✓ package-version: patch 1.0.0 -&gt; 1.1.0<br>✓ module-version: module demo-portal/ui-shell 1.0.0 -&gt; 1.0.0<br>✓ module-version: module demo-portal/content-engine 1.0.0 -&gt; 1.1.0</details></td></tr><tr class="dep" data-id="578df6f30a5b424da79f11b09e427661" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>theme-dark 1.0.0 <span class="badge module">module</span></td><td class="small">auto / import</td><td><span class="badge ok">succeeded</span></td><td class="small">import → 1.0.0<details><summary>단계</summary>✓ validate: structure, manifest and checksums verified<br>✓ compatibility: compatible, action import<br>✓ target: services/demo-portal (inside install root)<br>✓ stage: new tree built in staging (1 files)<br>✓ activate: services/demo-portal now at 1.0.0<br><b>호환성</b><br>✓ protocol: package protocol 1.1; supported 1.0, 1.1<br>✓ package-version: module theme-dark not installed; import 1.0.0<br>✓ requires: service demo-portal &gt;=1.0.0 &lt;2.0.0: installed 1.1.0</details></td></tr><tr class="dep" data-id="4000fdc280824a4e8f9028ef80830868" data-status="succeeded"><td class="small">2026-12-12T14:19:52Z</td><td>demo-portal 1.0.0 <span class="badge initial">initial</span></td><td class="small">auto / install</td><td><span class="badge ok">succeeded</span></td><td class="small">install → 1.0.0<details><summary>단계</summary>✓ validate: structure, manifest and checksums verified<br>✓ compatibility: compatible, action install<br>✓ target: services/demo-portal (inside install root)<br>✓ stage: new tree built in staging (5 files)<br>✓ activate: services/demo-portal now at 1.0.0<br><b>호환성</b><br>✓ protocol: package protocol 1.1; supported 1.0, 1.1<br>✓ package-version: demo-portal not installed; first install of 1.0.0</details></td></tr></tbody></table></div></div>
+  </section>
+</main>
+<script src="assets/client.js"></script>
+
+
+</body></html>

@@ -1,0 +1,46 @@
+  ok   [T06] home lists 3 projects (3)
+  ok   [T06] header shows protocol version: HCP 1.1 · HyperDimensional Connection Protocol
+  ok   [T06] module and material catalogues rendered
+  ok   [T06] project page lists releases 1.1.0, 1.0.0
+  ok   [T06] 3 download buttons for demo-portal
+  ok   [T06] download button demo-portal-1.1.0-initial.hcp: 2439 B, sha256 matches sidecar
+  ok   [T06] download button demo-portal-1.1.0-patch.hcp: 2069 B, sha256 matches sidecar
+  ok   [T06] download button demo-portal-1.0.0-initial.hcp: 2310 B, sha256 matches sidecar
+  ok   [T06] package page shows the full manifest (patch_base 1.0.0)
+  ok   [T06] #/package/theme-dark/1.0.0/module download ok
+  ok   [T06] #/package/lesson-hcp-intro/1.0.0/material download ok
+  ok   [T06] unknown package shows a not-found message
+  ok   [T22] Relay asks for a token first
+  ok   [T22] wrong token is refused with a message
+  ok   [T22] target selector shows af-server
+  ok   [T22] connection check: 연결됨, HCP 1.1
+  ok   [T22] dropped package staged and verified by the Relay (PASS)
+  ok   [T22] current version shown as 미설치, target version 1.0.0
+  ok   [T22] compatibility check result: 호환
+  ok   [T22] install job succeeded
+  ok   [T22] progress log shows every step
+  ok   [T22] current version refreshes to 1.0.0
+  ok   [T22] Path Relay mode selected
+  ok   [T22] path access check: 접근 가능
+  ok   [T22] 5 packages listed in the source directory
+  ok   [T22] patch selected: current 1.0.0 vs target 1.1.0
+  ok   [T22] action button reads 업데이트 요청 for a patch
+  ok   [T22] patch update succeeded through Path Relay
+  ok   [T22] theme-dark-1.0.0-module.hcp: action button reads Import 요청
+  ok   [T22] theme-dark-1.0.0-module.hcp imported
+  ok   [T22] lesson-hcp-intro-1.0.0-material.hcp: action button reads Import 요청
+  ok   [T22] lesson-hcp-intro-1.0.0-material.hcp imported
+  ok   [T22] incompatibility shown with its code
+  ok   [T22] file picker: corrupt package flagged by Relay verification
+  ok   [T22] error log shows why nothing was sent
+  ok   [T22] job history lists 7 jobs
+  ok   [T22] Client UI shows demo-portal v1.1.0 with module versions
+  ok   [T22] version history 1.0.0 (initial) → 1.1.0 (patch)
+  ok   [T22] material listed
+  ok   [T22] deployment history: succeeded, succeeded, succeeded, succeeded
+  ok   [T22] 6 uploads listed
+  ok   [T21] installed service page runs its own script (Version 1.1.0, patched content engine, running (content engine 1.1.0))
+  ok   [T22] no request left localhost (75 page fetches)
+  ok   [T22] no script errors in any page (0)
+
+--- stderr ---

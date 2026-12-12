@@ -1,0 +1,82 @@
+{
+  "results": {
+    "T23": {
+      "title": "독립 배포 산출물",
+      "assertions": [
+        {
+          "ok": true,
+          "what": "hcp-provider-0.1.0.zip matches SHA256SUMS"
+        },
+        {
+          "ok": true,
+          "what": "provider bundle carries only its own component: ['docs', 'hcp', 'provider', 'samples', 'site', 'spec', 'uat', 'web-common']"
+        },
+        {
+          "ok": true,
+          "what": "hcp-relay-0.1.0.zip matches SHA256SUMS"
+        },
+        {
+          "ok": true,
+          "what": "relay bundle carries only its own component: ['config', 'docs', 'hcp', 'relay', 'spec', 'web-common']"
+        },
+        {
+          "ok": true,
+          "what": "hcp-client-0.1.0.zip matches SHA256SUMS"
+        },
+        {
+          "ok": true,
+          "what": "client bundle carries only its own component: ['client', 'config', 'docs', 'hcp', 'spec', 'web-common']"
+        },
+        {
+          "ok": true,
+          "what": "provider bundle CLI builds a package (no repository on the path)"
+        },
+        {
+          "ok": true,
+          "what": "provider bundle builds a static site"
+        },
+        {
+          "ok": true,
+          "what": "provider bundle carries the CodePlayground UAT tool and it runs from the bundle"
+        },
+        {
+          "ok": true,
+          "what": "prebuilt site/ serves a verifiable download"
+        },
+        {
+          "ok": true,
+          "what": "client bundle: init-config"
+        },
+        {
+          "ok": true,
+          "what": "relay bundle: init-config"
+        },
+        {
+          "ok": true,
+          "what": "client and relay bundles start from their own folders"
+        },
+        {
+          "ok": true,
+          "what": "UI asset served by bundle: 45853/"
+        },
+        {
+          "ok": true,
+          "what": "UI asset served by bundle: 45853/assets/base.css"
+        },
+        {
+          "ok": true,
+          "what": "UI asset served by bundle: 54419/assets/client.js"
+        },
+        {
+          "ok": true,
+          "what": "relay bundle delivers to client bundle: succeeded"
+        },
+        {
+          "ok": true,
+          "what": "client bundle serves the installed service (Version 1.1.0)"
+        }
+      ],
+      "result": "PASS"
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "results": {
+    "T06": {
+      "assertions": [
+        {
+          "ok": true,
+          "what": "home lists 3 projects (3)"
+        },
+        {
+          "ok": true,
+          "what": "header shows protocol version: HCP 1.1 · HyperDimensional Connection Protocol"
+        },
+        {
+          "ok": true,
+          "what": "module and material catalogues rendered"
+        },
+        {
+          "ok": true,
+          "what": "project page lists releases 1.1.0, 1.0.0"
+        },
+        {
+          "ok": true,
+          "what": "3 download buttons for demo-portal"
+        },
+        {
+          "ok": true,
+          "what": "download button demo-portal-1.1.0-initial.hcp: 2439 B, sha256 matches sidecar"
+        },
+        {
+          "ok": true,
+          "what": "download button demo-portal-1.1.0-patch.hcp: 2069 B, sha256 matches sidecar"
+        },
+        {
+          "ok": true,
+          "what": "download button demo-portal-1.0.0-initial.hcp: 2310 B, sha256 matches sidecar"
+        },
+        {
+          "ok": true,
+          "what": "package page shows the full manifest (patch_base 1.0.0)"
+        },
+        {
+          "ok": true,
+          "what": "#/package/theme-dark/1.0.0/module download ok"
+        },
+        {
+          "ok": true,
+          "what": "#/package/lesson-hcp-intro/1.0.0/material download ok"
+        },
+        {
+          "ok": true,
+          "what": "unknown package shows a not-found message"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T22": {
+      "assertions": [
+        {
+          "ok": true,
+          "what": "Relay asks for a token first"
+        },
+        {
+          "ok": true,
+          "what": "wrong token is refused with a message"
+        },
+        {
+          "ok": true,
+          "what": "target selector shows af-server"
+        },
+        {
+          "ok": true,
+          "what": "connection check: 연결됨, HCP 1.1"
+        },
+        {
+          "ok": true,
+          "what": "dropped package staged and verified by the Relay (PASS)"
+        },
+        {
+          "ok": true,
+          "what": "current version shown as 미설치, target version 1.0.0"
+        },
+        {
+          "ok": true,
+          "what": "compatibility check result: 호환"
+        },
+        {
+          "ok": true,
+          "what": "install job succeeded"
+        },
+        {
+          "ok": true,
+          "what": "progress log shows every step"
+        },
+        {
+          "ok": true,
+          "what": "current version refreshes to 1.0.0"
+        },
+        {
+          "ok": true,
+          "what": "Path Relay mode selected"
+        },
+        {
+          "ok": true,
+          "what": "path access check: 접근 가능"
+        },
+        {
+          "ok": true,
+          "what": "5 packages listed in the source directory"
+        },
+        {
+          "ok": true,
+          "what": "patch selected: current 1.0.0 vs target 1.1.0"
+        },
+        {
+          "ok": true,
+          "what": "action button reads 업데이트 요청 for a patch"
+        },
+        {
+          "ok": true,
+          "what": "patch update succeeded through Path Relay"
+        },
+        {
+          "ok": true,
+          "what": "theme-dark-1.0.0-module.hcp: action button reads Import 요청"
+        },
+        {
+          "ok": true,
+          "what": "theme-dark-1.0.0-module.hcp imported"
+        },
+        {
+          "ok": true,
+          "what": "lesson-hcp-intro-1.0.0-material.hcp: action button reads Import 요청"
+        },
+        {
+          "ok": true,
+          "what": "lesson-hcp-intro-1.0.0-material.hcp imported"
+        },
+        {
+          "ok": true,
+          "what": "incompatibility shown with its code"
+        },
+        {
+          "ok": true,
+          "what": "file picker: corrupt package flagged by Relay verification"
+        },
+        {
+          "ok": true,
+          "what": "error log shows why nothing was sent"
+        },
+        {
+          "ok": true,
+          "what": "job history lists 7 jobs"
+        },
+        {
+          "ok": true,
+          "what": "Client UI shows demo-portal v1.1.0 with module versions"
+        },
+        {
+          "ok": true,
+          "what": "version history 1.0.0 (initial) → 1.1.0 (patch)"
+        },
+        {
+          "ok": true,
+          "what": "material listed"
+        },
+        {
+          "ok": true,
+          "what": "deployment history: succeeded, succeeded, succeeded, succeeded"
+        },
+        {
+          "ok": true,
+          "what": "6 uploads listed"
+        },
+        {
+          "ok": true,
+          "what": "no request left localhost (75 page fetches)"
+        },
+        {
+          "ok": true,
+          "what": "no script errors in any page (0)"
+        }
+      ],
+      "result": "PASS"
+    },
+    "T21": {
+      "assertions": [
+        {
+          "ok": true,
+          "what": "installed service page runs its own script (Version 1.1.0, patched content engine, running (content engine 1.1.0))"
+        }
+      ],
+      "result": "PASS"
+    }
+  },
+  "console": []
+}

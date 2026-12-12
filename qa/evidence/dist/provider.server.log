@@ -1,0 +1,4 @@
+Serving HTTP on 127.0.0.1 port 45463 (http://127.0.0.1:45463/) ...
+127.0.0.1 - - [12/Dec/2026 14:19:56] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:56] "GET /hcp/v1/registry.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 14:19:56] "GET /artifacts/demo-portal-1.1.0-initial.hcp HTTP/1.1" 200 -

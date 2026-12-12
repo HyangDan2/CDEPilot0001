@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCP Relay</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-ready="1">
+<header class="top">
+  <span class="logo">HCP</span><span class="role">Relay</span>
+  <span id="instance" class="meta">HCP Relay</span>
+  <span class="spacer"></span>
+  <span class="meta" id="proto">HCP 1.1 (지원 1.0, 1.1)</span>
+</header>
+<main>
+  <section id="login" class="panel" hidden="">
+    <h1>접근 토큰</h1>
+    <p class="small muted">Relay 운영 토큰을 입력하세요. 토큰은 이 브라우저 탭에만 보관됩니다.</p>
+    <div class="row"><input id="token" type="password" size="48" autocomplete="off" aria-label="token"><button id="login-btn">확인</button></div>
+    <div id="login-error" class="notice bad">토큰이 올바르지 않습니다.</div>
+  </section>
+  <section id="app">
+    <div id="error" class="notice bad" hidden=""></div>
+    <div class="cols">
+      <div>
+        <div class="panel">
+          <h2>1. Target Client</h2>
+          <div class="row">
+            <select id="target" aria-label="target"><option value="af-server">af-server — http://127.0.0.1:42557</option></select>
+            <button id="check-target" class="secondary">연결 확인</button>
+          </div>
+          <div id="target-status" class="small"><span class="badge ok">연결됨</span> <span class="badge ok">HCP 1.1</span> <span class="muted">HCP Client</span><table id="installed-table"><tbody><tr><th>구분</th><th>ID</th><th>현재 설치 버전</th></tr><tr><td>service</td><td>demo-portal</td><td>1.1.0</td></tr><tr><td>module</td><td>demo-portal/ui-shell</td><td>1.0.0</td></tr><tr><td>module</td><td>demo-portal/content-engine</td><td>1.1.0</td></tr><tr><td>module</td><td>demo-portal/theme-dark</td><td>1.0.0</td></tr><tr><td>material</td><td>lesson-hcp-intro</td><td>1.0.0</td></tr></tbody></table></div>
+          <details><summary class="small">Target 추가 / 변경</summary>
+            <label for="t-name">이름</label><input id="t-name" placeholder="af-server">
+            <label for="t-url">주소</label><input id="t-url" size="36" placeholder="http://host:port">
+            <label for="t-token">Client 토큰</label><input id="t-token" type="password" size="36" autocomplete="off">
+            <p><button id="save-target" class="secondary">저장</button></p>
+            <p class="small muted" id="allowed-hosts">허용된 Target 호스트: 127.0.0.1</p>
+          </details>
+        </div>
+        <div class="panel">
+          <h2>2. 패키지 반입</h2>
+          <div class="tabs">
+            <button data-mode="manual" class="">Manual Relay</button>
+            <button data-mode="path" class="active">Path Relay</button>
+          </div>
+          <div id="mode-manual" hidden="">
+            <div id="dropzone" class="dropzone">여기에 .hcp 파일을 끌어다 놓거나 <label class="btn secondary" style="display:inline-block;color:var(--accent)">파일 선택<input id="file" type="file" accept=".hcp" hidden=""></label></div>
+            <div id="manual-status" class="small"><span class="badge ok">반입 완료</span> demo-portal-1.0.0-initial.hcp</div>
+          </div>
+          <div id="mode-path">
+            <label for="path-input">Source Directory</label>
+            <div class="row"><select id="path-preset" aria-label="configured sources"><option value="">설정된 경로 선택…</option><option>/tmp/hcp-dom-cnxt0d6q/rdp-drive/HCP/Releases</option></select></div>
+            <div class="row"><input id="path-input" size="40" placeholder="\\tsclient\D\HCP\Releases"><button id="path-check" class="secondary">접근 확인</button><button id="path-list">목록 조회 / 갱신</button></div>
+            <div id="path-status" class="small"><span class="badge ok">접근 가능</span> /tmp/hcp-dom-cnxt0d6q/rdp-drive/HCP/Releases · 패키지 5 · 2026-12-12T14:19:53Z</div>
+            <div id="path-files"><table><tbody><tr><th>파일</th><th>패키지</th><th>크기</th><th></th></tr><tr class="path-file"><td class="small">demo-portal-1.0.0-initial.hcp <span class="badge neutral">sha256</span></td><td>demo-portal 1.0.0 <span class="badge initial">initial</span></td><td class="small">2310</td><td><button class="secondary take" data-file="demo-portal-1.0.0-initial.hcp">반입</button></td></tr><tr class="path-file"><td class="small">demo-portal-1.1.0-initial.hcp <span class="badge neutral">sha256</span></td><td>demo-portal 1.1.0 <span class="badge initial">initial</span></td><td class="small">2439</td><td><button class="secondary take" data-file="demo-portal-1.1.0-initial.hcp">반입</button></td></tr><tr class="path-file"><td class="small">demo-portal-1.1.0-patch.hcp <span class="badge neutral">sha256</span></td><td>demo-portal 1.1.0 <span class="badge patch">patch</span></td><td class="small">2069</td><td><button class="secondary take" data-file="demo-portal-1.1.0-patch.hcp">반입</button></td></tr><tr class="path-file"><td class="small">lesson-hcp-intro-1.0.0-material.hcp <span class="badge neutral">sha256</span></td><td>lesson-hcp-intro 1.0.0 <span class="badge material">material</span></td><td class="small">926</td><td><button class="secondary take" data-file="lesson-hcp-intro-1.0.0-material.hcp">반입</button></td></tr><tr class="path-file"><td class="small">theme-dark-1.0.0-module.hcp <span class="badge neutral">sha256</span></td><td>theme-dark 1.0.0 <span class="badge module">module</span></td><td class="small">818</td><td><button class="secondary take" data-file="theme-dark-1.0.0-module.hcp">반입</button></td></tr></tbody></table></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>3. 선택한 패키지</h2>
+          <div id="selected" class="small"><table><tbody><tr><th>패키지</th><td>Lesson: What is HCP? <span class="badge material">material</span></td></tr><tr><th>ID / 대상 버전</th><td>lesson-hcp-intro <b>1.0.0</b></td></tr><tr><th>현재 설치 버전</th><td id="current-version">1.0.0</td></tr><tr><th>Protocol</th><td>HCP 1.1</td></tr><tr><th>반입 경로</th><td>Path Relay: /tmp/hcp-dom-cnxt0d6q/rdp-drive/HCP/Releases/lesson-hcp-intro-1.0.0-material.hcp</td></tr><tr><th>SHA-256</th><td><code>1b9e3ac1594038c60874673e062a8743def7f8582e1f6f9cb20e9275a24882ac</code> <span class="badge ok">sidecar 일치</span></td></tr><tr><th>Relay 검증</th><td id="relay-verify"><span class="badge ok">PASS</span></td></tr></tbody></table></div>
+          <div class="row" style="margin-top:8px">
+            <button id="btn-check" class="secondary">호환성 확인</button>
+            <button id="btn-deliver">Import 요청</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>4. 진행 상태 및 로그</h2>
+          <div id="job-status" class="small muted" data-status="succeeded"><span class="badge ok">succeeded</span> lesson-hcp-intro · 설치 전 미설치 → 패키지 1.0.0 · 설치 후 1.0.0<div><span class="badge ok">호환</span> ✓ package protocol 1.1; supported 1.0, 1.1 · ✓ material lesson-hcp-intro not installed; import 1.0.0 · ✓ module demo-portal/content-engine &gt;=1.0.0 &lt;2.0.0: installed 1.1.0</div></div>
+          <div id="job-log" class="log"><div class="ok">14:19:53 ✓ [relay-verify] package intact (sha256 1b9e3ac1594038c6…)</div><div class="ok">14:19:53 ✓ [connect] af-server is up (HCP Client)</div><div class="ok">14:19:53 ✓ [protocol] package protocol 1.1; target supports 1.0, 1.1</div><div class="ok">14:19:53 ✓ [installed] lesson-hcp-intro: installed none, package 1.0.0 (material)</div><div class="ok">14:19:53 ✓ [upload] uploaded 926 bytes, upload id 91cb313e4b6c…</div><div class="ok">14:19:53 ✓ [validate] valid</div><div class="ok">14:19:53 ✓ [compatibility] compatible, action import</div><div class="ok">14:19:53 ✓ [deploy] import lesson-hcp-intro -&gt; 1.0.0</div><div class="ok">14:19:53 ✓ [verify-installed] target now reports lesson-hcp-intro 1.0.0</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>반입 패키지</h2>
+      <div id="staged"><table><tbody><tr><th>반입</th><th>경로</th><th>패키지</th><th>검증</th><th></th></tr><tr class="staged" data-id="3ae138ca7a344736bd3abb47df0016d9"><td class="small">2026-12-12T14:19:53Z</td><td><span class="badge neutral">path</span> <span class="small">lesson-hcp-intro-1.0.0-material.hcp</span></td><td>lesson-hcp-intro 1.0.0 <span class="badge material">material</span></td><td><span class="badge ok">PASS</span></td><td><button class="secondary pick" data-id="3ae138ca7a344736bd3abb47df0016d9">선택</button></td></tr><tr class="staged" data-id="cee3dd5da8844d57b1f25f19e9301198"><td class="small">2026-12-12T14:19:53Z</td><td><span class="badge neutral">path</span> <span class="small">theme-dark-1.0.0-module.hcp</span></td><td>theme-dark 1.0.0 <span class="badge module">module</span></td><td><span class="badge ok">PASS</span></td><td><button class="secondary pick" data-id="cee3dd5da8844d57b1f25f19e9301198">선택</button></td></tr><tr class="staged" data-id="1593895eccbd408dbb529da5f7dd4ff0"><td class="small">2026-12-12T14:19:53Z</td><td><span class="badge neutral">path</span> <span class="small">demo-portal-1.1.0-patch.hcp</span></td><td>demo-portal 1.1.0 <span class="badge patch">patch</span></td><td><span class="badge ok">PASS</span></td><td><button class="secondary pick" data-id="1593895eccbd408dbb529da5f7dd4ff0">선택</button></td></tr><tr class="staged" data-id="e6dfc2289ed145849576b5e883a60c64"><td class="small">2026-12-12T14:19:51Z</td><td><span class="badge neutral">manual</span> <span class="small">demo-portal-1.0.0-initial.hcp</span></td><td>demo-portal 1.0.0 <span class="badge initial">initial</span></td><td><span class="badge ok">PASS</span></td><td><button class="secondary pick" data-id="e6dfc2289ed145849576b5e883a60c64">선택</button></td></tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>작업 이력</h2>
+      <div id="jobs"><table><tbody><tr><th>시작</th><th>패키지</th><th>Target</th><th>모드</th><th>상태</th><th>오류</th></tr><tr class="job" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>demo-portal 1.1.0 <span class="badge patch">patch</span></td><td>af-server</td><td>deliver</td><td><span class="badge ok">succeeded</span></td><td class="small"></td></tr><tr class="job" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>lesson-hcp-intro 1.0.0 <span class="badge material">material</span></td><td>af-server</td><td>deliver</td><td><span class="badge ok">succeeded</span></td><td class="small"></td></tr><tr class="job" data-status="succeeded"><td class="small">2026-12-12T14:19:53Z</td><td>theme-dark 1.0.0 <span class="badge module">module</span></td><td>af-server</td><td>deliver</td><td><span class="badge ok">succeeded</span></td><td class="small"></td></tr><tr class="job" data-status="checked"><td class="small">2026-12-12T14:19:52Z</td><td>demo-portal 1.0.0 <span class="badge initial">initial</span></td><td>af-server</td><td>check</td><td><span class="badge ok">checked</span></td><td class="small"></td></tr><tr class="job" data-status="succeeded"><td class="small">2026-12-12T14:19:52Z</td><td>demo-portal 1.0.0 <span class="badge initial">initial</span></td><td>af-server</td><td>deliver</td><td><span class="badge ok">succeeded</span></td><td class="small"></td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script src="assets/relay.js"></script>
+
+
+</body></html>

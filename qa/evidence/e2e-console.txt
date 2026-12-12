@@ -1,0 +1,132 @@
+work dir: /tmp/hcp-e2e-xhd2etwm
+evidence: qa/evidence/e2e
+  ok   [T02] hcp build demo-portal/initial-1.0.0.json  -> exit 0 
+  ok   [T02] hcp build demo-portal/patch-1.1.0.json  -> exit 0 
+  ok   [T02] hcp build demo-portal/initial-1.1.0.json  -> exit 0 
+  ok   [T03] hcp build demo-theme-dark/hcp-package.json  -> exit 0 
+  ok   [T03] hcp build demo-lesson-intro/hcp-package.json  -> exit 0 
+  ok   [T03] hcp build demo-lesson-intro/hcp-package.json --hcp-version 1.0 --version 1.0.1 -> exit 0 
+  ok   [T02] hcp verify demo-portal-1.0.0-initial.hcp (sidecar checked)
+  ok   [T02] hcp verify demo-portal-1.1.0-initial.hcp (sidecar checked)
+  ok   [T02] hcp verify demo-portal-1.1.0-patch.hcp (sidecar checked)
+  ok   [T03] hcp verify lesson-hcp-intro-1.0.0-material.hcp (sidecar checked)
+  ok   [T03] hcp verify lesson-hcp-intro-1.0.1-material.hcp (sidecar checked)
+  ok   [T03] hcp verify theme-dark-1.0.0-module.hcp (sidecar checked)
+  ok   [T04] provider-build exit 0 
+  ok   [T04] index.html exists
+  ok   [T04] assets/provider.js exists
+  ok   [T04] assets/base.css exists
+  ok   [T04] hcp/v1/protocol.json exists
+  ok   [T04] hcp/v1/registry.json exists
+  ok   [T04] hcp/v1/catalogue.json exists
+  ok   [T04] hcp/v1/modules.json exists
+  ok   [T04] hcp/v1/materials.json exists
+  ok   [T04] .nojekyll exists
+  ok   [T04] no external resource reference (src/href/url()/fetch/import to http) in the static site
+  ok   [T05] protocol.json: HCP 1.1
+  ok   [T05] registry.json lists 5 packages
+  ok   [T05] downloaded demo-portal-1.1.0-initial.hcp (2439 B) sha256 matches registry and sidecar
+  ok   [T05] downloaded demo-portal-1.1.0-patch.hcp (2069 B) sha256 matches registry and sidecar
+  ok   [T05] downloaded demo-portal-1.0.0-initial.hcp (2310 B) sha256 matches registry and sidecar
+  ok   [T05] downloaded lesson-hcp-intro-1.0.0-material.hcp (926 B) sha256 matches registry and sidecar
+  ok   [T05] downloaded theme-dark-1.0.0-module.hcp (818 B) sha256 matches registry and sidecar
+  ok   [T05] package detail JSON is the full manifest
+  ok   [T05] Provider UI index.html served
+  ok   [T10] client init-config wrote config + random token
+  ok   [T10] GET /hcp/v1/protocol
+  ok   [T10] GET /hcp/v1/installed without token -> 401
+  ok   [T10] wrong token -> 401
+  ok   [T10] installed registry empty at start
+  ok   [T10] Client UI / served, no external resource reference
+  ok   [T10] Client UI /assets/client.js served, no external resource reference
+  ok   [T10] Client UI /assets/base.css served, no external resource reference
+  ok   [T10] traversal via /apps/../ refused (404)
+  ok   [T07] relay init-config wrote config + random token
+  ok   [T07] GET /api/relay/info without token -> 401
+  ok   [T07] info lists the target without exposing its token
+  ok   [T07] Relay UI / served, no external resource reference
+  ok   [T07] Relay UI /assets/relay.js served, no external resource reference
+  ok   [T07] Relay UI /assets/base.css served, no external resource reference
+  ok   [T07] target on a host outside allowed_target_hosts refused (403)
+  ok   [T20] Provider is stopped (connection refused) before any install
+  ok   [T11] target check: reachable, protocol compatible
+  ok   [T11] target reports current installed state (empty)
+  ok   [T08] manual upload staged, Relay verified, sidecar matches
+  ok   [T08] compatibility check job -> checked
+  ok   [T08] check mode changed nothing on the Client
+  ok   [T08] deliver job -> succeeded None
+  ok   [T08] job steps in order
+  ok   [T12] installed none -> 1.0.0
+  ok   [T12] Client deployment status API: succeeded/install
+  ok   [T12] installed service serves Version 1.0.0
+  ok   [T09] configured source directory reported
+  ok   [T09] path check: readable
+  ok   [T09] path outside allowed roots refused
+  ok   [T09] '..' escape from the allowed root refused
+  ok   [T09] missing directory reported as not readable
+  ok   [T09] path list shows 5 packages
+  ok   [T09] patch staged from path, sidecar matches
+  ok   [T09] file name with traversal refused
+  ok   [T09] deliver patch -> succeeded None
+  ok   [T13] 1.0.0 -> 1.1.0
+  ok   [T13] service now serves Version 1.1.0
+  ok   [T13] patch added news.html and deleted legacy.txt
+  ok   [T14] theme-dark-1.0.0-module.hcp: succeeded (import)
+  ok   [T14] module file served at /apps/demo-portal/modules/theme-dark/theme.css
+  ok   [T14] lesson-hcp-intro-1.0.0-material.hcp: succeeded (import)
+  ok   [T14] service module content-engine 1.1.0 (from patch)
+  ok   [T14] material lesson-hcp-intro 1.0.0 registered
+  ok   [T14] material file served at /materials/lesson-hcp-intro/lesson.md
+  ok   [T15] package declares hcp_version 1.0
+  ok   [T15] 1.0 package accepted by 1.1 Client: succeeded None
+  ok   [T15] material now 1.0.1
+  ok   [T16] proto-1.2.hcp: Relay verification -> E_PROTOCOL_UNSUPPORTED
+  ok   [T16] proto-1.2.hcp: job stops at relay-verify, nothing sent to the Client
+  ok   [T16] proto-1.2.hcp: Client also rejects it directly (422 E_PROTOCOL_UNSUPPORTED)
+  ok   [T16] proto-2.0.hcp: Relay verification -> E_PROTOCOL_UNSUPPORTED
+  ok   [T16] proto-2.0.hcp: job stops at relay-verify, nothing sent to the Client
+  ok   [T16] proto-2.0.hcp: Client also rejects it directly (422 E_PROTOCOL_UNSUPPORTED)
+  ok   [T17] initial 1.0.0 over installed 1.1.0 -> {'code': 'E_PACKAGE_VERSION_INCOMPATIBLE', 'message': 'demo-portal 1.1.0 installed; 1.0.0 is not newer; module demo-portal/content-engine 1.1.0 -> 1.0.0 is a downgrade'}
+  ok   [T17] patch base 1.0.0 vs installed 1.1.0 -> {'code': 'E_PATCH_BASE_INVALID', 'message': 'installed demo-portal 1.1.0 != patch base 1.0.0'}
+  ok   [T17] built material requiring content-engine >=2.0.0
+  ok   [T17] module requirement unmet -> {'code': 'E_MODULE_VERSION_INCOMPATIBLE', 'message': 'module demo-portal/content-engine >=2.0.0 <3.0.0: installed 1.1.0'}
+  ok   [T17] re-import of same module version -> {'code': 'E_PACKAGE_VERSION_INCOMPATIBLE', 'message': 'module theme-dark 1.0.0 installed; 1.0.0 is not newer; requested install, package resolves to import'}
+  ok   [T18] corrupt.hcp: Relay verification -> E_PACKAGE_CORRUPT
+  ok   [T18] Client rejects corrupt.hcp (E_PACKAGE_CORRUPT)
+  ok   [T18] tampered payload -> E_CHECKSUM_MISMATCH at Relay
+  ok   [T18] Client rejects tampered payload
+  ok   [T18] expected-sha256 header mismatch rejected
+  ok   [T18] sidecar mismatch blocks delivery at Relay
+  ok   [T19] installed registry and every installed file hash unchanged after T16-T18 rejections
+  ok   [T19] direct deploy of demo-portal-1.0.0-initial.hcp -> 422 rejected E_PACKAGE_VERSION_INCOMPATIBLE
+  ok   [T19] rejected deployment never reached stage/activate
+  ok   [T19] direct deploy of demo-portal-1.1.0-patch.hcp -> 422 rejected E_PATCH_BASE_INVALID
+  ok   [T19] rejected deployment never reached stage/activate
+  ok   [T19] state still unchanged after direct rejected deployments
+  ok   [T21] Relay stopped
+  ok   [T21] Provider stopped
+  ok   [T21] service still served by the Client (Version 1.1.0)
+  ok   [T21] module asset still served
+  ok   [T21] after a Client restart, with Provider and Relay down, the service is served
+  ok   [T21] installed registry survived restart
+  ok   [T20] T08-T17 installs/imports ran after the Provider process was stopped (see T20 first assertion)
+
+T02: PASS — Initial/Patch 패키지 생성·검증 (CLI)
+T03: PASS — Module/Material 패키지 생성·검증 (CLI)
+T04: PASS — Provider 정적 빌드
+T05: PASS — Provider 실제 HTTP 다운로드
+T07: PASS — Relay FE/BE 단독 실행
+T08: PASS — Manual Relay E2E
+T09: PASS — Path Relay E2E (일반 경로)
+T10: PASS — Client FE/BE 단독 실행
+T11: PASS — Relay↔Client 실제 HTTP
+T12: PASS — Initial 설치
+T13: PASS — Patch 업데이트
+T14: PASS — Module/Material Import
+T15: PASS — 하위 호환 (프로토콜 1.0 패키지)
+T16: PASS — 상위 프로토콜 패키지 REJECT
+T17: PASS — 패키지·모듈 비호환 REJECT
+T18: PASS — 손상 패키지 REJECT
+T19: PASS — 실패 시 상태 보존
+T20: PASS — Provider 연결 없이 설치
+T21: PASS — 설치 서비스 독립 실행

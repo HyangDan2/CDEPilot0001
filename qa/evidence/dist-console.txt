@@ -1,0 +1,19 @@
+  ok   [T23] hcp-provider-0.1.0.zip matches SHA256SUMS
+  ok   [T23] provider bundle carries only its own component: ['docs', 'hcp', 'provider', 'samples', 'site', 'spec', 'uat', 'web-common']
+  ok   [T23] hcp-relay-0.1.0.zip matches SHA256SUMS
+  ok   [T23] relay bundle carries only its own component: ['config', 'docs', 'hcp', 'relay', 'spec', 'web-common']
+  ok   [T23] hcp-client-0.1.0.zip matches SHA256SUMS
+  ok   [T23] client bundle carries only its own component: ['client', 'config', 'docs', 'hcp', 'spec', 'web-common']
+  ok   [T23] provider bundle CLI builds a package (no repository on the path)
+  ok   [T23] provider bundle builds a static site
+  ok   [T23] provider bundle carries the CodePlayground UAT tool and it runs from the bundle
+  ok   [T23] prebuilt site/ serves a verifiable download
+  ok   [T23] client bundle: init-config
+  ok   [T23] relay bundle: init-config
+  ok   [T23] client and relay bundles start from their own folders
+  ok   [T23] UI asset served by bundle: 45853/
+  ok   [T23] UI asset served by bundle: 45853/assets/base.css
+  ok   [T23] UI asset served by bundle: 54419/assets/client.js
+  ok   [T23] relay bundle delivers to client bundle: succeeded
+  ok   [T23] client bundle serves the installed service (Version 1.1.0)
+T23: PASS
