@@ -1,0 +1,8 @@
+{
+  "projects": [
+    {"id": "codeplayground", "name": "HD2Lab CodePlayground", "category": "service",
+     "description": "PKPilot0013 lesson IDE (Python via vendored Pyodide, Git) for closed networks."},
+    {"id": "codeplayground-lessons", "name": "CodePlayground lessons", "category": "material",
+     "description": "Markdown lessons from PKPilot0013 src/lessons."}
+  ]
+}

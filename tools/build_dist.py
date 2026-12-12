@@ -34,7 +34,7 @@ SKIP_DIRS = {"__pycache__", ".git", "node_modules"}
 
 COMMON = ["hcp", "web-common", "spec", "docs/OPERATIONS.md"]
 BUNDLES = {
-    "provider": COMMON + ["provider", "samples", "docs/PROVIDER.md", "docs/PACKAGING.md"],
+    "provider": COMMON + ["provider", "samples", "docs/PROVIDER.md", "docs/PACKAGING.md", "uat/codeplayground"],
     "relay": COMMON + ["relay", "config/relay.example.json", "docs/RELAY.md"],
     "client": COMMON + ["client", "config/client.example.json", "docs/CLIENT.md"],
 }

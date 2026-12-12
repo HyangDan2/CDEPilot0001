@@ -64,6 +64,14 @@ def main() -> int:
             r = py(pr, "-m", "hcp", "provider-build", "--packages", os.path.join(work, "pk"), "--out", os.path.join(work, "site"),
                    "--projects", "samples/projects.json", "--clean")
             run.ok(r.returncode == 0 and os.path.exists(os.path.join(work, "site", "index.html")), "provider bundle builds a static site")
+            lesson_src = os.path.join(work, "cp-checkout", "src", "lessons")
+            os.makedirs(lesson_src)
+            with open(os.path.join(lesson_src, "intro.md"), "w") as fh:
+                fh.write("# intro\n")
+            r = py(pr, os.path.join("uat", "codeplayground", "prepare_codeplayground.py"), "lessons", "--checkout",
+                   os.path.join(work, "cp-checkout"), "--work", os.path.join(work, "cp-work"), "--version", "1.0.0")
+            run.ok(r.returncode == 0 and os.path.exists(os.path.join(work, "cp-work", "packages", "codeplayground-lessons-1.0.0-material.hcp")),
+                   "provider bundle carries the CodePlayground UAT tool and it runs from the bundle")
             pport, cport, rport = free_port(), free_port(), free_port()
             run.start("provider", ["-m", "http.server", str(pport), "--bind", "127.0.0.1", "--directory", os.path.join(pr, "site")],
                       f"http://127.0.0.1:{pport}/index.html", cwd=work)
