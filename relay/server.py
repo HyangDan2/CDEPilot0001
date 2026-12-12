@@ -26,6 +26,7 @@ import json
 import os
 import sys
 import tempfile
+from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -105,7 +106,7 @@ def build_app(cfg: dict) -> tuple[App, RelayCore]:
         os.close(fd)
         try:
             req.body_stream_to(tmp, max_upload)
-            rec = core.stage_upload(tmp, req.headers.get("X-HCP-File-Name", "package.hcp"), req.headers.get("X-HCP-Package-SHA256"))
+            rec = core.stage_upload(tmp, unquote(req.headers.get("X-HCP-File-Name", "package.hcp")), req.headers.get("X-HCP-Package-SHA256"))
         finally:
             if os.path.exists(tmp):
                 os.remove(tmp)

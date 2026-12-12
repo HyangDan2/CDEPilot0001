@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hcp-manifest-1.1.schema.json",
+  "title": "HCP package manifest (hcp-manifest.json), protocol 1.0 / 1.1",
+  "description": "Structural rules. Cross-field rules (patch_base only on patch, delete only on patch, install.* by type, payload.digest value, install.preserve only in 1.1) are in spec/HCP-SPEC.md section 4 and enforced by hcp/manifest.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hcp_version", "package", "compatibility", "payload", "origin", "install"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "range": {"type": "string", "minLength": 1, "description": "space-separated comparators: >=X.Y.Z, >X.Y.Z, <=X.Y.Z, <X.Y.Z, =X.Y.Z, X.Y.Z, or *"},
+    "relpath": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\u0000-\\u001f]+$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "properties": {
+    "hcp_version": {"type": "string", "enum": ["1.0", "1.1"]},
+    "package": {
+      "type": "object", "additionalProperties": false, "required": ["id", "type", "version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["initial", "patch", "module", "material"]},
+        "version": {"$ref": "#/$defs/version"},
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "kind": {"type": "string"}
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["id", "version"],
+                "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"$ref": "#/$defs/version"}}}
+    },
+    "compatibility": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "supported_range": {"$ref": "#/$defs/range"},
+        "patch_base": {"$ref": "#/$defs/version"},
+        "requires": {
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["kind", "id", "range"],
+                    "properties": {"kind": {"enum": ["service", "module", "material"]}, "id": {"$ref": "#/$defs/id"},
+                                   "service": {"$ref": "#/$defs/id"}, "range": {"$ref": "#/$defs/range"}}}
+        }
+      }
+    },
+    "payload": {
+      "type": "object", "additionalProperties": false, "required": ["files", "digest"],
+      "properties": {
+        "files": {"type": "array", "maxItems": 100000,
+                  "items": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"],
+                            "properties": {"path": {"$ref": "#/$defs/relpath"}, "size": {"type": "integer", "minimum": 0},
+                                           "sha256": {"$ref": "#/$defs/sha256"}}}},
+        "delete": {"type": "array", "items": {"$ref": "#/$defs/relpath"}},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "origin": {
+      "type": "object", "additionalProperties": false, "required": ["provider"],
+      "properties": {"provider": {"type": "string", "minLength": 1}, "source": {"type": "string"},
+                     "created_at": {"type": "string"}, "tool": {"type": "string"}}
+    },
+    "install": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"service": {"$ref": "#/$defs/id"}, "path": {"$ref": "#/$defs/relpath"},
+                     "entry": {"$ref": "#/$defs/relpath"},
+                     "preserve": {"type": "array", "items": {"type": "string"}, "description": "protocol 1.1 only"}}
+    }
+  }
+}
