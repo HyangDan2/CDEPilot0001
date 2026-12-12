@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCP Relay</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">HCP</span><span class="role">Relay</span>
+  <span id="instance" class="meta"></span>
+  <span class="spacer"></span>
+  <span class="meta" id="proto"></span>
+</header>
+<main>
+  <section id="login" class="panel" hidden>
+    <h1>접근 토큰</h1>
+    <p class="small muted">Relay 운영 토큰을 입력하세요. 토큰은 이 브라우저 탭에만 보관됩니다.</p>
+    <div class="row"><input id="token" type="password" size="48" autocomplete="off" aria-label="token"><button id="login-btn">확인</button></div>
+    <div id="login-error" class="notice bad" hidden></div>
+  </section>
+  <section id="app" hidden>
+    <div id="error" class="notice bad" hidden></div>
+    <div class="cols">
+      <div>
+        <div class="panel">
+          <h2>1. Target Client</h2>
+          <div class="row">
+            <select id="target" aria-label="target"></select>
+            <button id="check-target" class="secondary">연결 확인</button>
+          </div>
+          <div id="target-status" class="small"></div>
+          <details><summary class="small">Target 추가 / 변경</summary>
+            <label for="t-name">이름</label><input id="t-name" placeholder="af-server">
+            <label for="t-url">주소</label><input id="t-url" size="36" placeholder="http://host:port">
+            <label for="t-token">Client 토큰</label><input id="t-token" type="password" size="36" autocomplete="off">
+            <p><button id="save-target" class="secondary">저장</button></p>
+            <p class="small muted" id="allowed-hosts"></p>
+          </details>
+        </div>
+        <div class="panel">
+          <h2>2. 패키지 반입</h2>
+          <div class="tabs">
+            <button data-mode="manual" class="active">Manual Relay</button>
+            <button data-mode="path">Path Relay</button>
+          </div>
+          <div id="mode-manual">
+            <div id="dropzone" class="dropzone">여기에 .hcp 파일을 끌어다 놓거나 <label class="btn secondary" style="display:inline-block;color:var(--accent)">파일 선택<input id="file" type="file" accept=".hcp" hidden></label></div>
+            <div id="manual-status" class="small"></div>
+          </div>
+          <div id="mode-path" hidden>
+            <label for="path-input">Source Directory</label>
+            <div class="row"><select id="path-preset" aria-label="configured sources"></select></div>
+            <div class="row"><input id="path-input" size="40" placeholder="\\tsclient\D\HCP\Releases"><button id="path-check" class="secondary">접근 확인</button><button id="path-list">목록 조회 / 갱신</button></div>
+            <div id="path-status" class="small"></div>
+            <div id="path-files"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>3. 선택한 패키지</h2>
+          <div id="selected" class="small muted">반입한 패키지를 선택하세요.</div>
+          <div class="row" style="margin-top:8px">
+            <button id="btn-check" class="secondary" disabled>호환성 확인</button>
+            <button id="btn-deliver" disabled>설치 / 업데이트 요청</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>4. 진행 상태 및 로그</h2>
+          <div id="job-status" class="small muted">진행 중인 작업이 없습니다.</div>
+          <div id="job-log" class="log" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>반입 패키지</h2>
+      <div id="staged"></div>
+    </div>
+    <div class="panel">
+      <h2>작업 이력</h2>
+      <div id="jobs"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/relay.js"></script>
+</body>
+</html>

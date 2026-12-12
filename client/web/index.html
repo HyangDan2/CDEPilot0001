@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCP Client</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">HCP</span><span class="role">Client</span>
+  <span id="instance" class="meta"></span>
+  <span class="spacer"></span>
+  <span class="meta" id="proto"></span>
+</header>
+<main>
+  <section id="login" class="panel" hidden>
+    <h1>접근 토큰</h1>
+    <p class="small muted">이 Client의 운영 토큰을 입력하세요. 토큰은 이 브라우저 탭에만 보관됩니다.</p>
+    <div class="row"><input id="token" type="password" size="48" autocomplete="off" aria-label="token"><button id="login-btn">확인</button></div>
+    <div id="login-error" class="notice bad" hidden></div>
+  </section>
+  <section id="app" hidden>
+    <div class="tabs">
+      <button data-tab="installed" class="active">설치 현황</button>
+      <button data-tab="deployments">배포 이력</button>
+      <button data-tab="uploads">수신 패키지 · 검증</button>
+      <button id="refresh" class="secondary">새로고침</button>
+      <button id="logout" class="secondary">토큰 지우기</button>
+    </div>
+    <div id="error" class="notice bad" hidden></div>
+    <div id="view"></div>
+  </section>
+</main>
+<script src="assets/client.js"></script>
+</body>
+</html>
