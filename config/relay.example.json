@@ -1,0 +1,17 @@
+{
+  "instance_name": "Cloud PC HCP Relay",
+  "host": "127.0.0.1",
+  "port": "<Relay UI 포트 번호 (숫자)>",
+  "data_dir": "data",
+  "auth_token_file": "relay.token",
+  "max_upload_mb": 512,
+  "client_timeout_s": 120,
+  "allowed_target_hosts": ["<AF 서버 주소>"],
+  "targets": [
+    {"name": "af-server", "url": "http://<AF 서버 주소>:<Client 포트>", "token_file": "af-server.token"}
+  ],
+  "path_relay": {
+    "sources": ["\\\\tsclient\\D\\HCP\\Releases"],
+    "allowed_roots": ["\\\\tsclient\\D\\HCP"]
+  }
+}

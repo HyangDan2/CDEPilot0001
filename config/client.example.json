@@ -1,0 +1,10 @@
+{
+  "instance_name": "AF Server HCP Client",
+  "host": "<AF 서버에서 Relay가 접근할 주소 (예: 내부 IP)>",
+  "port": "<사용할 포트 번호 (숫자)>",
+  "data_dir": "data",
+  "install_root": "data/installed",
+  "auth_token_file": "client.token",
+  "max_upload_mb": 512,
+  "keep_backups": 3
+}
