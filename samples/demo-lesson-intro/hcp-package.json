@@ -1,0 +1,11 @@
+{
+  "type": "material",
+  "id": "lesson-hcp-intro",
+  "version": "1.0.0",
+  "kind": "lesson",
+  "name": "Lesson: What is HCP?",
+  "description": "Reusable markdown lesson material.",
+  "source": "src",
+  "requires": [{"kind": "module", "service": "demo-portal", "id": "content-engine", "range": ">=1.0.0 <2.0.0"}],
+  "origin": {"provider": "HD HQ", "source": "samples/demo-lesson-intro"}
+}

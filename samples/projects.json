@@ -1,0 +1,7 @@
+{
+  "projects": [
+    {"id": "demo-portal", "name": "HCP Demo Portal", "description": "Sample static service (Initial / Patch)."},
+    {"id": "theme-dark", "name": "Dark theme module", "description": "Sample module for demo-portal."},
+    {"id": "lesson-hcp-intro", "name": "Lesson: What is HCP?", "description": "Sample lesson material."}
+  ]
+}

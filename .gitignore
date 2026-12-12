@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+/qa/runs/
+*.token
+.hcp-data/
+node_modules/

@@ -1,0 +1,15 @@
+{
+  "type": "initial",
+  "id": "demo-portal",
+  "version": "1.0.0",
+  "name": "HCP Demo Portal",
+  "description": "Small static service used as the HCP PoC sample.",
+  "source": "v1.0.0",
+  "supported_range": ">=0.0.0 <1.0.0",
+  "modules": [
+    {"id": "ui-shell", "version": "1.0.0"},
+    {"id": "content-engine", "version": "1.0.0"}
+  ],
+  "install": {"entry": "index.html", "preserve": ["data/"]},
+  "origin": {"provider": "HD HQ", "source": "samples/demo-portal/v1.0.0"}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "id": "theme-dark",
+  "version": "1.0.0",
+  "name": "Dark theme module",
+  "description": "Independent feature module attached to demo-portal.",
+  "source": "src",
+  "requires": [{"kind": "service", "id": "demo-portal", "range": ">=1.0.0 <2.0.0"}],
+  "install": {"service": "demo-portal", "path": "modules/theme-dark"},
+  "origin": {"provider": "HD HQ", "source": "samples/demo-theme-dark"}
+}
