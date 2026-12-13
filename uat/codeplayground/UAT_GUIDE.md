@@ -79,6 +79,22 @@ Relay UI의 Path 탭에서 경로를 확인하고 파일을 골라 진행한다.
 2. 더 높은 프로토콜이나 맞지 않는 버전의 패키지(예: Initial 2.2.0을 2.2.1 위에)를 보내 거절되고 상태가 바뀌지 않는지 본다.
 3. Relay·Provider를 끄고 AF Client를 재시작한 뒤 `/apps/codeplayground/`가 그대로 동작하는지 본다.
 
+## 부록: 실제 브라우저 화면 캡처 (선택)
+
+UAT 전에 세 화면이 실제 브라우저에서 어떻게 보이는지 확인하려면, 브라우저가 있는 PC에서 이 저장소의 스크립트를 실행한다.
+샘플 패키지로 Provider·Relay·Client를 `127.0.0.1`에 띄우고, Chromium으로 각 화면을 조작하며 캡처한다.
+Playwright와 Chromium은 이 캡처 스크립트에만 필요하며 HCP 실행에는 필요 없다.
+
+```
+pip install playwright
+python -m playwright install chromium
+python tests/e2e/capture_screens.py --out hcp-screens            # 창 없이 실행
+python tests/e2e/capture_screens.py --out hcp-screens --headed   # 브라우저 창을 띄워 진행 과정 보기
+```
+
+결과: `hcp-screens/NN-<화면>.png` 20장 안팎, `summary.json`(단계별 ok/FAIL, 콘솔 오류, 외부 요청), `server-logs/`.
+모든 단계가 통과하면 종료 코드 0이다. 서버만 띄워 직접 둘러보려면 `--serve`(주소와 토큰을 출력, Ctrl+C로 종료).
+
 ## PO 확인 항목 요약
 
 | 번호 | 확인 | 엔지니어링 시험에서의 상태 |
